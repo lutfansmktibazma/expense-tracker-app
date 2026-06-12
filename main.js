@@ -83,30 +83,30 @@ const renderTransactions = () => {
 const createTransactionCard = (transaction) => {
   const card = document.createElement('div');
   card.className = 'tracker-transaction-card';
-  card.setAttribute('data-testid', `transactionCard-${transaction.id}`);
+  card.setAttribute('data-testid', 'transactionItem');
 
   const typeLabel = transaction.type === 'income' ? 'Pemasukan' : 'Pengeluaran';
   const typeClass = transaction.type === 'income' ? 'income' : 'expense';
 
   card.innerHTML = `
     <div class="tracker-transaction-card__header">
-      <h4 class="tracker-transaction-card__title">${escapeHtml(transaction.title)}</h4>
-      <p class="tracker-transaction-card__amount tracker-transaction-card__amount--${typeClass}">
+      <h4 class="tracker-transaction-card__title" data-testid="transactionItemTitle">${escapeHtml(transaction.title)}</h4>
+      <p class="tracker-transaction-card__amount tracker-transaction-card__amount--${typeClass}" data-testid="transactionItemAmount">
         ${formatCurrency(transaction.amount)}
       </p>
     </div>
     <div class="tracker-transaction-card__body">
-      <p class="tracker-transaction-card__date">Tanggal: ${formatDate(transaction.date)}</p>
-      <p class="tracker-transaction-card__type">Tipe: ${typeLabel}</p>
+      <p class="tracker-transaction-card__date" data-testid="transactionItemDate">Tanggal: ${formatDate(transaction.date)}</p>
+      <p class="tracker-transaction-card__type" data-testid="transactionItemType">Tipe: ${typeLabel}</p>
     </div>
     <div class="tracker-transaction-card__actions">
-      <button class="tracker-transaction-card__btn tracker-transaction-card__btn--toggle" data-testid="toggleTransactionTypeButton-${transaction.id}">
+      <button class="tracker-transaction-card__btn tracker-transaction-card__btn--toggle" data-testid="transactionItemEditTypeButton">
         Ubah Tipe
       </button>
       <button class="tracker-transaction-card__btn tracker-transaction-card__btn--edit-form" data-testid="editFormButton-${transaction.id}">
         Edit
       </button>
-      <button class="tracker-transaction-card__btn tracker-transaction-card__btn--delete" data-testid="deleteTransactionButton-${transaction.id}">
+      <button class="tracker-transaction-card__btn tracker-transaction-card__btn--delete" data-testid="transactionItemDeleteButton">
         Hapus
       </button>
     </div>
